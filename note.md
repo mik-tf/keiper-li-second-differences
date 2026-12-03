@@ -1,7 +1,8 @@
 ---
 title: "Sign changes of Keiper-Li second differences"
 author: "Michaël Perreault"
-date: "2026-11-24"
+date: "2026-12-03"
+description: "We study the sign of the second differences of the Li coefficients, a sequence tied to the Riemann hypothesis. We prove, without assuming the Riemann hypothesis, that it is positive infinitely often and negative infinitely often, and we show by computer that its first negative value comes at the 118th term."
 format: "article"
 toc: false
 header_footer_policy: "all"
@@ -13,7 +14,7 @@ header-includes:
   - \usetikzlibrary{arrows.meta}
 ---
 
-**Abstract.** Let $\lambda_n$ be the Keiper-Li coefficients and $c_n=\lambda_{n+1}-2\lambda_n+\lambda_{n-1}$ their second differences, a sequence studied by Keiper in 1992, who showed that the Riemann hypothesis implies $|c_n|\le 2\lambda_1$. We study the sign of $c_n$. We prove, without assuming the Riemann hypothesis, that $c_n$ is positive for infinitely many $n$ and negative for infinitely many $n$. We also give a computer-assisted certificate, in exact interval arithmetic, that $c_1,\dots,c_{117}>0$ and $c_{118}<0$, which locates the first negative value; the value of $c_{118}$ agrees with an independent public table. In particular, a conjecture of Xiao that $c_n>0$ for all $n\ge 2$ first fails at $n=118$ (Xiao's $n=119$).
+**Abstract.** Let $\lambda_n$ be the Keiper-Li coefficients and $c_n=\lambda_{n+1}-2\lambda_n+\lambda_{n-1}$ their second differences, a sequence studied by Keiper in 1992, who showed that the Riemann hypothesis implies $|c_n|\le 2\lambda_1$. We study the sign of $c_n$. We prove, without assuming the Riemann hypothesis, that $c_n$ is positive for infinitely many $n$ and negative for infinitely many $n$. We also give a computer-assisted certificate, in exact interval arithmetic, that $c_1,\dots,c_{117}>0$ and $c_{118}<0$, which locates the first negative value; the value of $c_{118}$ agrees with an independent public table. In particular, a conjecture of Xiao that $c_n>0$ for all $n\ge 2$ first fails at $n=118$ (Xiao's $n=119$). Version 1.0.6 corrects two citations; see the Version history at the end of the note.
 
 ```{=latex}
 \begingroup\small
@@ -42,7 +43,7 @@ The sequence $c_n$ is not new. Keiper's $\tau_m$ [1, p. 769, eqs. (35)-(36)] is 
 
 > **Conjecture 3.4 (Xiao [2]).** For all $n\ge 3$, one has (3.15) $\lambda_n>2\lambda_{n-1}-\lambda_{n-2}$.
 
-Since $\lambda_n-2\lambda_{n-1}+\lambda_{n-2}=c_{n-1}$, this says $c_n>0$ for all $n\ge 2$. The conjecture is natural: $c_1,\dots,c_{117}$ are all positive (Theorem 2 below), and a plot of $\lambda_n$ looks convex. (A remark on notation: Xiao's inequality is stated for Li's normalisation $\lambda_n=\sum_\rho[1-(1-1/\rho)^n]$, as in his (3.10)-(3.11) and as here; in Keiper's normalisation $\lambda_n/n$ the analogous inequality would not hold at $n=3$, so we keep Li's.) We prove two results.
+Since $\lambda_n-2\lambda_{n-1}+\lambda_{n-2}=c_{n-1}$, this says $c_n>0$ for all $n\ge 2$. The conjecture is natural: $c_1,\dots,c_{117}$ are all positive (Theorem 2 below), and a plot of $\lambda_n$ looks convex. (A remark on notation: Xiao's inequality is stated for Li's normalisation $\lambda_n=\sum_\rho[1-(1-1/\rho)^n]$, as in his (2.2) and as here; in Keiper's normalisation $\lambda_n/n$ the analogous inequality would not hold at $n=3$, so we keep Li's.) We prove two results.
 
 - **Theorem 1** (unconditional). $c_n>0$ for infinitely many $n$, and $c_n<0$ for infinitely many $n$. Hence Conjecture 3.4 is false.
 - **Theorem 2** (computer-assisted). $c_1,\dots,c_{117}>0$ and $c_{118}\in[-2.71044467117\cdot10^{-4},\,-2.71044467115\cdot10^{-4}]$. Hence the first failure of Conjecture 3.4 is at $n=119$ in Xiao's indexing.
@@ -286,15 +287,11 @@ For fixed $n$ this converges absolutely without RH: writing $\rho=\beta+i\gamma$
 
 Conversely, bounded $|c_n|$ implies RH [1]. Theorem 1 holds on both sides of this dichotomy.
 
-**A second proof.** Theorem 1 can also be proved by a case split. If RH fails, an eventual sign of $c_n$ would force, by Pringsheim's theorem [14, §7.21], a singularity of $G$ at a point of $(0,1)$, which does not exist because $\xi>0$ on $[1,\infty)$. If RH holds, $c_n$ is an almost periodic sequence with positive weights $W_q=\sum_{z_\rho=q}w_\rho$ at the points $q$ of the unit circle, its Cesàro mean tends to $0$ and the mean of $c_n^2$ tends to $\sum W_q^2>0$ (Wiener's lemma for a discrete measure [15, Ch. I, §7, Corollary (7.22)]), which is incompatible with $0\le c_n\le2\lambda_1$ eventually. The proof in §2 avoids the case split.
+**A second proof.** Theorem 1 can also be proved by a case split. If RH fails, an eventual sign of $c_n$ would force, by Pringsheim's theorem [14, §7.21], a singularity of $G$ at a point of $(0,1)$, which does not exist because $\xi>0$ on $[1,\infty)$. If RH holds, $c_n$ is an almost periodic sequence with positive weights $W_q=\sum_{z_\rho=q}w_\rho$ at the points $q$ of the unit circle, its Cesàro mean tends to $0$ and the mean of $c_n^2$ tends to $\sum W_q^2>0$ (Wiener's lemma for a discrete measure [15, Ch. I, §7, Corollary (Wiener), formula (7.22)]), which is incompatible with $0\le c_n\le2\lambda_1$ eventually. The proof in §2 avoids the case split.
 
 **Why asymptotics do not suffice.** Under RH, $\lambda_n=\tfrac n2(\log n-1+\gamma_E-\log2\pi)+\text{error}$, with an error that is small on average: Arias de Reyna [7] shows that RH is equivalent to $\lambda^K_n=\tfrac12(\log n+\gamma_E-\log2\pi-1)+y_n$ with $(y_n)\in\ell^2$, and Voros [8] describes the oscillating remainder. The smooth part has second difference about $1/(2n)>0$, but such an error term carries no information on second differences, so Theorem 1 does not follow from these statements.
 
 **Prior art.** We searched Keiper [1] (including his eq. (35)-(36) and his Figure 1), Xiao [2], Johansson's table [5], Arias de Reyna [7], Voros [8], Bombieri-Lagarias [3], Lagarias [4], Maślanka [11] ($\lambda_n$ for about $3000$ values of $n$, a growing trend with small oscillations; nothing on second differences) and the Merlini-Sala-Sala papers [10] (numerics up to $n\le 33$). Merlini, Sala and Sala [10, arXiv:1904.07005] remark that $\varphi(n)$, the second difference of the trend-subtracted part of $\lambda_n$, changes sign at $n=13$ (for $n\le33$); this is a different quantity from $c_n$. Keiper (see §1) bounds $\tau_m$ under RH but states no sign property; Xiao conjectures $c_n>0$ (his Conjecture 3.4). None of these sources states the sign behaviour of $c_n$, so, to our knowledge, both Theorem 1 and the failure at $n=118$ are new. The search was not exhaustive. Theorem 1 uses classical methods (Landau [16], Pringsheim [14], Wiener [15]) and is elementary; we claim no novelty beyond the statement.
-
-# Use of AI {-}
-
-ChatGPT 5.6 (OpenAI) was used in September 2026, under the author's direction, for exploratory computation. Claude Opus 5.5 and Claude Sonnet 5.5 (Anthropic) were used in November 2026, under the author's direction, for checks, literature search and drafting.
 
 # Appendix A: the error bounds {-}
 
@@ -328,6 +325,14 @@ $$
 $$
 with $J=300$, and $\log n=\nu\log2+\log(n/2^\nu)$ with $1\le n/2^\nu<2$.
 
+# Code and data {-}
+
+The code and data are archived at https://github.com/mik-tf/keiper-li-second-differences (DOI: 10.5281/zenodo.24447746).
+
+# Use of AI {-}
+
+ChatGPT 5.6 and Claude Opus 5.5 and Claude Sonnet 5.5 (OpenAI and Anthropic) were used in September 2026 to December 2026, under the author's direction, for exploratory computation, checks, literature search and drafting.
+
 # References {-}
 
 [1] J. B. Keiper, *Power series expansions of Riemann's $\xi$ function*, Math.\ Comp.\ 58 (1992), no. 198, 765-773. https://doi.org/10.1090/S0025-5718-1992-1122072-5
@@ -358,6 +363,22 @@ with $J=300$, and $\log n=\nu\log2+\log(n/2^\nu)$ with $1\le n/2^\nu<2$.
 
 [14] E. C. Titchmarsh, *The Theory of Functions*, 2nd ed., Oxford University Press, 1939, §7.21 (Pringsheim's theorem).
 
-[15] Y. Katznelson, *An Introduction to Harmonic Analysis*, 3rd ed., Cambridge University Press, 2004 (Cambridge Mathematical Library), Ch. I, §7, Corollary (7.22) (Wiener).
+[15] Y. Katznelson, *An Introduction to Harmonic Analysis*, 3rd ed., Cambridge University Press, 2004 (Cambridge Mathematical Library), Ch. I, §7, Corollary (Wiener), formula (7.22).
 
 [16] H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I. Classical Theory*, Cambridge University Press, 2007, Theorem 1.7 (Landau: a Dirichlet series with nonnegative coefficients has a singularity at the real point of its abscissa of convergence).
+
+# Version history {-}
+
+**Version 1.0.6 (3 December 2026).** Two citations in earlier versions were not exact, and this version corrects them. The note cited Xiao [2], formulas (3.10)-(3.11), next to the definition of the Li coefficients $\lambda_n=\sum_\rho[1-(1-1/\rho)^n]$; that definition is Xiao's formula (2.2), while (3.10) is a recurrence and (3.11) the bound of his Corollary 3.3. The note cited Katznelson [15], Ch. I, §7, as "Corollary (7.22)"; the corollary (Wiener) is unnumbered, and (7.22) is the first of its two displayed formulas. No theorem, proof, certificate or number changes. A Code and data section was added.
+
+**Version 1.0.5 (27 November 2026).** Metadata only: the author's ORCID and affiliation were added to the citation files. The paper and the PDF are unchanged.
+
+**Version 1.0.4 (24 November 2026).** The Use of AI statement was updated to the standard wording. No other change to the paper or the code.
+
+**Version 1.0.3 (23 November 2026).** The PDF was named after its title and given a footer with the date and page numbers, a JSON output was added for the Arb cross-check of $c_{118}$, the references [14] to [16] for Pringsheim's theorem, Wiener's lemma and Landau's theorem were added, and writing fixes were made.
+
+**Version 1.0.2 (22 November 2026).** The PDF was renamed.
+
+**Version 1.0.1 (22 November 2026).** The Zenodo DOI was added to the README and the citation file.
+
+**Version 1.0 (22 November 2026).** First release.

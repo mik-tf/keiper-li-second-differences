@@ -7,9 +7,9 @@ authors:
     given-names: Michaël
     orcid: "https://orcid.org/0009-0003-0017-7658"
     affiliation: "Independent researcher"
-version: "1.0.5"
+version: "1.0.6"
 doi: "10.5281/zenodo.24447746"
-date-released: "2026-11-27"
+date-released: "2026-12-03"
 license: CC-BY-4.0
 repository-code: "https://github.com/mik-tf/keiper-li-second-differences"
 keywords:
