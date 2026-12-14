@@ -2,13 +2,13 @@
 
 Author: Michaël Perreault
 
-Version 1.0.6, 2026-12-03.
+Version 1.1.0, 2026-12-14.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24447746.svg)](https://doi.org/10.5281/zenodo.24447746)
 
 DOI: [10.5281/zenodo.24447746](https://doi.org/10.5281/zenodo.24447746) (all versions; v1.0 is [10.5281/zenodo.24447747](https://doi.org/10.5281/zenodo.24447747))
 
-Let lambda_n be the Keiper-Li coefficients and c_n = lambda_(n+1) - 2 lambda_n + lambda_(n-1) their second differences, a sequence studied by Keiper in 1992, who showed that the Riemann hypothesis implies |c_n| <= 2 lambda_1. We study the sign of c_n. We prove, without assuming the Riemann hypothesis, that c_n is positive for infinitely many n and negative for infinitely many n. We also give a computer-assisted certificate, in exact interval arithmetic, that c_1, ..., c_117 > 0 and c_118 < 0, which locates the first negative value; the value of c_118 agrees with an independent public table. In particular, a conjecture of Xiao that c_n > 0 for all n >= 2 first fails at n = 118 (Xiao's n = 119). Version 1.0.6 corrects two citations; see the Version history at the end of the note.
+Let lambda_n be the Keiper-Li coefficients and c_n = lambda_(n+1) - 2 lambda_n + lambda_(n-1) their second differences, a sequence studied by Keiper in 1992, who showed that the Riemann hypothesis implies |c_n| <= 2 lambda_1. We study the sign of c_n. We prove, without assuming the Riemann hypothesis, that c_n is positive for infinitely many n and negative for infinitely many n. We also give a computer-assisted certificate, in exact interval arithmetic, that c_1, ..., c_117 > 0 and c_118 < 0, which locates the first negative value; the value of c_118 agrees with an independent public table. In particular, a conjecture of Xiao that c_n > 0 for all n >= 2 first fails at n = 118 (Xiao's n = 119).
 
 Paper: [sign-changes-of-keiper-li-second-differences.pdf](sign-changes-of-keiper-li-second-differences.pdf) (source: [note.md](note.md)). Appendix A of the note derives the error bounds.
 
@@ -37,7 +37,7 @@ Each run takes about a second (N=64 about half a second) and prints the enclosur
 
 ## Independent cross-check with Arb
 
-A different route (Stieltjes constants, log series, substitution u = z/(1-z)); it certifies c_118 < 0 and c_2, ..., c_117 > 0 (not c_1), in about 10 s.
+A different route (Stieltjes constants, log series, substitution u = z/(1-z)); it certifies c_118 < 0 and c_2, ..., c_117 > 0 (not c_1), in 39 s in the archived run (`code/arb_crosscheck_c118.json`); an earlier published run (`code/arb_crosscheck_c118.out`) took 10 s.
 
 ```
 pip install python-flint   # version 0.9.0 used
@@ -58,6 +58,17 @@ python3 code/c_signs.py out/keiperli100k20d.txt     # sign runs and 66 sign chan
 python3 code/make_figure_data.py out/keiperli100k20d.txt   # rewrites data/*.dat used by the figures
 ```
 
+## Lean 4 check of the logical structure
+
+The folder [`lean/`](lean/) holds a Lean 4 development (Lean v4.36.0, core library only, no Mathlib) of the logical structure of Theorems 1 and 2: 0 `sorry`, 0 `native_decide`, no new axioms, and the independent kernel checker `leanchecker` accepts every module. The theorems use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+- `KeiperLi.theorem2 (hc : certOk) (c) (h : Encl c)`: c_n > 0 for 1 <= n <= 117 and c_118 < 0.
+- `KeiperLi.xiao_false`: Xiao's conjecture fails once c_118 < 0.
+- `KeiperLi.theorem1 (hin : Inputs Reg c)`: c_n > 0 infinitely often and c_n < 0 infinitely often.
+- `KeiperLi.main`: the three together.
+
+What is assumed, honestly: the interval certificate `certOk` is checked by running it in Lean (the interpreter `#eval` in `lean/KeiperLi/Check.lean`, which evaluates all three parts of `certOk`, prints PASS for each, and fails with a non-zero exit if any part is false), not by kernel definitional reduction; only c_1 > 0 is kernel-checked (`cert_c1_pos`). The analytic bound (the true c_n lie in the certified intervals, Appendix A) is assumed as the explicit named hypothesis `Encl c`, and the Pringsheim and Landau steps are the fields of the named hypothesis `Inputs`. Details and the commands to re-run are in [lean/README.md](lean/README.md).
+
 ## Cite as
 
-Perreault, M. Sign changes of Keiper-Li second differences, version 1.0.6. https://doi.org/10.5281/zenodo.24447746. See [CITATION.cff](CITATION.cff).
+Perreault, M. Sign changes of Keiper-Li second differences, version 1.1.0. https://doi.org/10.5281/zenodo.24447746. See [CITATION.cff](CITATION.cff).

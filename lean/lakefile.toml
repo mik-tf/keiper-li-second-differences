@@ -1,0 +1,5 @@
+name = "KeiperLi"
+defaultTargets = ["KeiperLi"]
+
+[[lean_lib]]
+name = "KeiperLi"

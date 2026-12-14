@@ -1,7 +1,7 @@
 ---
 title: "Sign changes of Keiper-Li second differences"
 author: "Michaël Perreault"
-date: "2026-12-03"
+date: "2026-12-14"
 description: "We study the sign of the second differences of the Li coefficients, a sequence tied to the Riemann hypothesis. We prove, without assuming the Riemann hypothesis, that it is positive infinitely often and negative infinitely often, and we show by computer that its first negative value comes at the 118th term."
 format: "article"
 toc: false
@@ -14,7 +14,11 @@ header-includes:
   - \usetikzlibrary{arrows.meta}
 ---
 
-**Abstract.** Let $\lambda_n$ be the Keiper-Li coefficients and $c_n=\lambda_{n+1}-2\lambda_n+\lambda_{n-1}$ their second differences, a sequence studied by Keiper in 1992, who showed that the Riemann hypothesis implies $|c_n|\le 2\lambda_1$. We study the sign of $c_n$. We prove, without assuming the Riemann hypothesis, that $c_n$ is positive for infinitely many $n$ and negative for infinitely many $n$. We also give a computer-assisted certificate, in exact interval arithmetic, that $c_1,\dots,c_{117}>0$ and $c_{118}<0$, which locates the first negative value; the value of $c_{118}$ agrees with an independent public table. In particular, a conjecture of Xiao that $c_n>0$ for all $n\ge 2$ first fails at $n=118$ (Xiao's $n=119$). Version 1.0.6 corrects two citations; see the Version history at the end of the note.
+**Abstract.** Let $\lambda_n$ be the Keiper-Li coefficients and $c_n=\lambda_{n+1}-2\lambda_n+\lambda_{n-1}$ their second differences, a sequence studied by Keiper in 1992, who showed that the Riemann hypothesis implies $|c_n|\le 2\lambda_1$. We study the sign of $c_n$. We prove, without assuming the Riemann hypothesis, that $c_n$ is positive for infinitely many $n$ and negative for infinitely many $n$. We also give a computer-assisted certificate, in exact interval arithmetic, that $c_1,\dots,c_{117}>0$ and $c_{118}<0$, which locates the first negative value; the value of $c_{118}$ agrees with an independent public table. In particular, a conjecture of Xiao that $c_n>0$ for all $n\ge 2$ first fails at $n=118$ (Xiao's $n=119$). Version 1.1.0 corrects one statement of version 1.0.6; see the Version history.
+
+**Keywords.** Keiper-Li coefficients; Li criterion; Riemann hypothesis; second differences; sign changes; interval arithmetic; computer-assisted proof.
+
+*Version 1.1.0, 2026-12-14. DOI: https://doi.org/10.5281/zenodo.24447746 (concept DOI).*
 
 ```{=latex}
 \begingroup\small
@@ -22,7 +26,7 @@ This work is licensed under the Creative Commons Attribution 4.0 International L
 \par\endgroup
 ```
 
-# Introduction
+# Introduction {#sec.intro}
 
 Let $\xi(s)=\tfrac12 s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$. The Li coefficients are defined by the local expansion at $s=1$, where $2\xi(1)=1$:
 
@@ -31,7 +35,7 @@ $$
 $$
 
 Li's criterion [9] states that the Riemann hypothesis (RH) holds if and only if $\lambda_n\ge 0$ for all $n\ge 1$; see also Bombieri and Lagarias [3] and Lagarias [4].
-In Keiper's normalisation $\lambda^{K}_n=\lambda_n/n$ (see Voros [8]).
+Keiper's normalisation is $\lambda^{K}_n=\lambda_n/n$ (see Voros [8]).
 
 Put $\lambda_0=0$ and, for $n\ge 1$,
 
@@ -50,7 +54,7 @@ Since $\lambda_n-2\lambda_{n-1}+\lambda_{n-2}=c_{n-1}$, this says $c_n>0$ for al
 
 Neither result contradicts RH or Li's criterion, which concern the sign of $\lambda_n$, not of $c_n$.
 
-# Theorem 1: infinitely many signs of each kind
+# Theorem 1: infinitely many signs of each kind {#sec.thm-one}
 
 Let $G(z)=\tfrac{\xi'}{\xi}\bigl(\tfrac{1}{1-z}\bigr)$. This is Keiper's expansion [1, eq. (19), p. 767], $\frac{\xi'}{\xi}(1/s)=\sum_{k\ge0}\tau_k(1-s)^k$, written in the variable $z=1-s$; Keiper does not name this function.  Differentiating the defining expansion of $\lambda_n$ and multiplying by $(1-z)^2$ gives, near $z=0$,
 
@@ -111,8 +115,8 @@ Figure \ref{fig:circle} shows the geometry used in the proof.
 \definecolor{fgred}{RGB}{190,40,40}
 \begin{tikzpicture}
 \begin{axis}[name=A, width=7cm, height=7cm, clip=false, axis equal image, xmin=-1.25, xmax=1.35, ymin=-1.25, ymax=1.25,
-  axis lines=middle, xlabel={$\operatorname{Re}z$}, ylabel={$\operatorname{Im}z$}, xlabel style={at={(ticklabel* cs:1)},anchor=north west},
-  ylabel style={at={(ticklabel* cs:1)},anchor=south east}, tick label style={font=\scriptsize}, xtick={-1,0,1}, ytick={-1,1}, label style={font=\small}]
+  axis lines=middle, xlabel={$\mathrm{Re}z$}, ylabel={$\mathrm{Im}z$}, xlabel style={at={(ticklabel* cs:1)},anchor=north west},
+  ylabel style={at={(ticklabel* cs:1)},anchor=south east}, tick label style={font=\scriptsize}, xtick={-1,0,1}, ytick={-1,1}, xticklabels={}, yticklabels={}, label style={font=\small}]
 \addplot[domain=0:360,samples=181,thick,fgblue] ({cos(x)},{sin(x)});
 \addplot[very thick,fgred] coordinates {(0,0) (1,0)};
 \addplot[only marks,mark=*,mark size=1.2pt,fgblue] table[x=re,y=im] {data/circle-points.dat};
@@ -120,6 +124,11 @@ Figure \ref{fig:circle} shows the geometry used in the proof.
 \node[font=\small,fgblue,anchor=south east] at (axis cs:-0.55,0.88) {$\lvert z\rvert=R=1$};
 \node[font=\small,fgred,anchor=north] at (axis cs:0.5,-0.04) {$(0,1)$};
 \node[font=\scriptsize,anchor=south west] at (axis cs:1.06,0.07) {$z=1$};
+\node[font=\scriptsize,anchor=north east] at (axis cs:-1.04,-0.04) {$-1$};
+\node[font=\scriptsize,anchor=north east] at (axis cs:-0.03,-0.03) {$0$};
+\node[font=\scriptsize,anchor=north west] at (axis cs:1.04,-0.04) {$1$};
+\node[font=\scriptsize,anchor=south east] at (axis cs:-0.04,1.04) {$1$};
+\node[font=\scriptsize,anchor=north east] at (axis cs:-0.04,-1.04) {$-1$};
 \end{axis}
 \begin{axis}[name=B, at={(A.east)}, anchor=west, xshift=1.2cm, width=7.2cm, height=3.4cm, clip=false, xmin=-0.085, xmax=0.085, ymin=-1, ymax=2,
   axis y line=none, axis x line=bottom, xlabel={$\arg z$ (radians)}, xlabel style={yshift=2pt}, tick label style={font=\scriptsize}, label style={font=\small},
@@ -138,6 +147,8 @@ Figure \ref{fig:circle} shows the geometry used in the proof.
 <!-- audio-description
 Here in Figure {number} we see two pictures side by side. On the left is a circle of radius one in the complex plane, with the real axis running from minus one to one. A red line marks the segment from zero to one on the real axis. Twenty blue dots sit on the circle: the poles for the first ten zeros and their mirror images below the axis. They crowd together near the point one, at the right end of the segment. On the right, a magnified strip shows the arc around the point one, with the angle in radians running from minus 0.08 to 0.08. The blue dots lie on both sides of a red mark at the point one, and the first dots are at angles of about 0.07 and 0.05.
 -->
+
+Theorem 1 already refutes Xiao's conjecture; Theorem \ref{thm:two} below gives the first explicit counterexample, $n=118$.
 
 ```{=latex}
 \begin{corollary}
@@ -162,7 +173,7 @@ The conjecture asserts $c_n>0$ for all $n\ge2$, while Theorem 1 gives infinitely
 
 The argument is the Landau oscillation template [16, Theorem 1.7] (positive coefficients force a singularity on the positive real axis, by Pringsheim's theorem [14, §7.21]) and uses only that $\xi$ is entire and positive on $[1,\infty)$, that its zeros are symmetric under $\rho\mapsto1-\bar\rho$, that it has at least one zero, and that $\frac{\xi'}{\xi}(s)=O(\log s)$ for real $s\to+\infty$. Theorem 1 says nothing about where the first negative $c_n$ occurs; this is the object of the next section.
 
-# Theorem 2: the first failure is at $n=118$
+# Theorem 2: the first failure is at $n=118$ {#sec.thm-two}
 
 ```{=latex}
 \begin{theorem}[computer-assisted]\label{thm:two}
@@ -182,7 +193,7 @@ Hence $118$ is the first index with $c_n<0$; this is index $119$ in Xiao's conve
 <!-- statement
 id: T2
 label: PROVED
-certificate: papers/li-second-differences/code/certificate_N64.json, papers/li-second-differences/code/certificate_N81.json
+certificate: code/certificate_N64.json, code/certificate_N81.json
 -->
 
 Figure \ref{fig:cn} plots $c_n$ for $n\le300$ and Figure \ref{fig:zoom} zooms in on $n=118$.
@@ -206,16 +217,19 @@ Figure \ref{fig:cn} plots $c_n$ for $n\le300$ and Figure \ref{fig:zoom} zooms in
 \addplot[only marks,mark=*,mark size=0.7pt,fgblue] table[x=n,y=pos] {data/second-diffs.dat};
 \addplot[only marks,mark=*,mark size=0.7pt,fgred] table[x=n,y=neg] {data/second-diffs.dat};
 \addplot[only marks,mark=o,mark size=2.6pt,fgred,thick] coordinates {(118,-0.000271044467116)};
-\node[font=\small,fgred,anchor=west] at (axis cs:150,-0.012) {$c_{118}<0$};
+\draw[fgred,thin] (axis cs:116.5,-0.0012) -- (axis cs:106,-0.0080);
+\node[font=\small,fgred,anchor=east] at (axis cs:107,-0.0080) {$c_{118}<0$};
 \end{axis}
 \end{tikzpicture}
-\caption[Second differences $c_n$, $n\le300$]{The second differences $c_n$ for $1\le n\le300$ (blue: $c_n>0$; red: $c_n<0$). The first negative value is $c_{118}$ (circled); the sign changes occur at $n=118,145,200,241,293$ (dotted lines). Values are floating point, from Johansson's table [5]; the signs of $c_1,\dots,c_{118}$ are certified (Theorem \ref{thm:two}).}\label{fig:cn}
+\caption[Second differences $c_n$, $n\le300$]{The second differences $c_n$ for $1\le n\le300$ (blue: $c_n>0$; red: $c_n<0$). The first negative value is $c_{118}$ (circled); the sign changes occur at $n=118,145,200,241,293$ (dotted lines). Values are floating point, from Johansson's table [5] (the table file states no error bound); the signs of $c_1,\dots,c_{118}$ are certified (Theorem \ref{thm:two}).}\label{fig:cn}
 \end{figure}
 ```
 
 <!-- audio-description
 Here in Figure {number} we see a plot of the second differences c n for n from 1 to 300. Blue dots are positive values and red dots are negative values. The vertical axis runs from about minus 0.016 to 0.058, with a grey line at zero. The first red dot is at n equal to 118, and it is circled and labelled as negative. Dotted vertical lines mark the five places where the sign changes: n equal to 118, 145, 200, 241 and 293.
 -->
+
+At this scale the values near $n=118$ are too small to read, so the next figure zooms in on them.
 
 ```{=latex}
 \begin{figure}[H]\centering
@@ -230,7 +244,7 @@ Here in Figure {number} we see a plot of the second differences c n for n from 1
 \addplot[only marks,mark=*,mark size=1.2pt,fgblue] table[x=n,y=pos] {data/zoom.dat};
 \addplot[only marks,mark=*,mark size=1.2pt,fgred] table[x=n,y=neg] {data/zoom.dat};
 \addplot[only marks,mark=o,mark size=3pt,fgred,thick] coordinates {(118,-0.000271044467116)};
-\draw[-{Stealth[length=5pt]},fgred] (axis cs:119.5,0.0062) -- (axis cs:118.1,0.0007);
+\draw[-{Stealth[length=5pt]},fgred] (axis cs:119.5,0.0062) -- (axis cs:118.08,0.00015);
 \node[font=\small,fgred,anchor=south east,align=right] at (axis cs:130.5,0.0065) {certified:\\$c_{118}\in[-2.71044467117,\,-2.71044467115]\cdot10^{-4}$};
 \end{axis}
 \end{tikzpicture}
@@ -242,7 +256,7 @@ Here in Figure {number} we see a plot of the second differences c n for n from 1
 Here in Figure {number} we see a close-up of the second differences c n for n from 100 to 130. The dots are joined by a thin grey line that falls steadily from about 0.0088 at n equal to 100 to about minus 0.0036 at n equal to 130. Blue dots are positive and red dots are negative. The line crosses zero between n equal to 117 and 118, and the red dot at 118 is circled. An arrow points to it from a label saying it is certified, with c 118 between minus 2.71044467117 and minus 2.71044467115, times ten to the minus four.
 -->
 
-The proof of Theorem \ref{thm:two} is a finite computation, certified by the program \texttt{certify\_\allowbreak li\_\allowbreak second\_\allowbreak difference.py} (standard-library Python 3.10 or later). Its output files, which we call the certificates, record the enclosure of $c_{118}$ and the indices certified positive. The program, the certificates, the Arb cross-check of this section and the data of the figures are public at https://github.com/mik-tf/keiper-li-second-differences and archived on Zenodo, https://doi.org/10.5281/zenodo.24447746. The result is computer-assisted: the program has not been reviewed by a third party, nor formalised in a proof assistant. The error bounds are derived in Appendix A.
+The proof of Theorem \ref{thm:two} is a finite computation, certified by the program \texttt{certify\_\allowbreak li\_\allowbreak second\_\allowbreak difference.py} (standard-library Python 3.10 or later). Its output files, which we call the certificates, record the enclosure of $c_{118}$ and the indices certified positive. The program, the certificates, the Arb cross-check of this section and the data of the figures are public at https://github.com/mik-tf/keiper-li-second-differences and archived on Zenodo, https://doi.org/10.5281/zenodo.24447746. The result is computer-assisted: the program has not been reviewed by a third party. A Lean 4 check of the logical structure of Theorems 1 and 2, in which the certificate is checked by running it in Lean and the analytic bounds are named hypotheses, is described in the section Lean 4 check of the logical structure. The error bounds are derived in Appendix A.
 
 **Method.** All quantities that affect the sign are enclosed by exact integer interval arithmetic. An interval has integer endpoints divided by $2^{800}$; every multiplication and division rounds the lower endpoint down and the upper endpoint up. No zeros of $\zeta$, no assumption on their location, and no floating-point special function enters.
 
@@ -269,13 +283,13 @@ The coefficient $d_1$ does not occur, so no enclosure of $\pi$ or of Euler's con
 
 **Two runs.** The run $N=64$, $M=128$ has Euler-Maclaurin bound $\approx1.867\cdot10^{-160}$ and takes about a second. A second run with $N=81$, $M=160$ (same program, other parameters) has bound $\approx1.775\cdot10^{-202}$. Both certify $c_{118}<0$, $c_n>0$ for $n\le117$, and the enclosure of Theorem 2. The computed enclosure of $c_{118}$ has width below $10^{-100}$, and $c_{118}=-0.000271044467116152907821\ldots$.
 
-**Arb cross-check.** As an independent check, a second computation by a different route (Stieltjes constants from Arb [13] via python-flint, then a power-series composition) encloses $c_{118}$ in a ball of radius below $10^{-800}$ around $-2.710444671161529\ldots\cdot10^{-4}$, inside the interval of Theorem 2, and confirms $c_2,\dots,c_{117}>0$. The script is \texttt{arb\_\allowbreak crosscheck\_\allowbreak c118.py} (10 s); it does not cover $c_1$.
+**Arb cross-check.** As an independent check, a second computation by a different route (Stieltjes constants from Arb [13] via python-flint, then a power-series composition) encloses $c_{118}$ in a ball of radius below $10^{-800}$ around $-2.710444671161529\ldots\cdot10^{-4}$, inside the interval of Theorem 2, and confirms $c_2,\dots,c_{117}>0$. The script is \texttt{arb\_\allowbreak crosscheck\_\allowbreak c118.py} (39 s in the archived run, `arb_crosscheck_c118.json`; an earlier published run, \texttt{arb\_\allowbreak crosscheck\_\allowbreak c118.out}, took 10 s); it does not cover $c_1$.
 
 **Independent agreement.** Johansson's public table of Keiper-Li coefficients to $n=10^5$ at 20 digits [5], converted to second differences of $\lambda_n$ (the table lists the Keiper normalisation, $\lambda_n=n\lambda_n^K$, and its $n=0$ entry is $-\log2$, which we replace by $\lambda_0=0$), gives $c_{116}=6.9038525546\cdot10^{-4}$, $c_{117}=2.0014698653\cdot10^{-4}$, $c_{118}=-2.7104446711617\cdot10^{-4}$ and $c_{119}=-7.2055916816\cdot10^{-4}$. The table value $-2.7104446711617\cdot10^{-4}$ lies inside the certified interval of Theorem 2 and agrees with the certified value $-2.71044467116153\cdot10^{-4}$ to 13 significant digits (the two differ in the 14th).
 
 **Numerical remark: sign changes up to 3000.** The following is floating point from the table, not certified. For $n<3000$ there are $66$ sign changes of $c_n$. The first runs of constant sign begin at $n=118$ (negative), $145$ (positive), $200$ (negative), $241$ (positive) and $293$ (negative); that is, $c_n<0$ for $118\le n\le144$, $c_n>0$ for $145\le n\le199$, and $c_n<0$ for $200\le n\le240$. Over this range $\max c_n=0.046154317$ (attained at $n=1$) and $\min c_n=-0.01708301$.
 
-# Remarks
+# Remarks {#sec.remarks}
 
 **Zero formula and the RH bound.** Li's formula $\lambda_n=\sum_\rho\bigl[1-(1-1/\rho)^n\bigr]$ gives
 
@@ -287,25 +301,25 @@ For fixed $n$ this converges absolutely without RH: writing $\rho=\beta+i\gamma$
 
 Conversely, bounded $|c_n|$ implies RH [1]. Theorem 1 holds on both sides of this dichotomy.
 
-**A second proof.** Theorem 1 can also be proved by a case split. If RH fails, an eventual sign of $c_n$ would force, by Pringsheim's theorem [14, §7.21], a singularity of $G$ at a point of $(0,1)$, which does not exist because $\xi>0$ on $[1,\infty)$. If RH holds, $c_n$ is an almost periodic sequence with positive weights $W_q=\sum_{z_\rho=q}w_\rho$ at the points $q$ of the unit circle, its Cesàro mean tends to $0$ and the mean of $c_n^2$ tends to $\sum W_q^2>0$ (Wiener's lemma for a discrete measure [15, Ch. I, §7, Corollary (Wiener), formula (7.22)]), which is incompatible with $0\le c_n\le2\lambda_1$ eventually. The proof in §2 avoids the case split.
+**A second proof.** Theorem 1 can also be proved by a case split. If RH fails, an eventual sign of $c_n$ would force, by Pringsheim's theorem [14, §7.21], a singularity of $G$ at a point of $(0,1)$, which does not exist because $\xi>0$ on $[1,\infty)$. If RH holds, $c_n$ is an almost periodic sequence with positive weights $W_q=\sum_{z_\rho=q}w_\rho$ at the points $q$ of the unit circle, its Cesàro mean tends to $0$ (no $z_\rho$ equals $1$) and the mean of $c_n^2$ tends to $\sum W_q^2>0$ (Wiener's lemma for a discrete measure [15, Ch. I, §7, Corollary (Wiener), formula (7.22)]), which is incompatible with $0\le c_n\le2\lambda_1$ eventually. The proof in §2 avoids the case split.
 
 **Why asymptotics do not suffice.** Under RH, $\lambda_n=\tfrac n2(\log n-1+\gamma_E-\log2\pi)+\text{error}$, with an error that is small on average: Arias de Reyna [7] shows that RH is equivalent to $\lambda^K_n=\tfrac12(\log n+\gamma_E-\log2\pi-1)+y_n$ with $(y_n)\in\ell^2$, and Voros [8] describes the oscillating remainder. The smooth part has second difference about $1/(2n)>0$, but such an error term carries no information on second differences, so Theorem 1 does not follow from these statements.
 
-**Prior art.** We searched Keiper [1] (including his eq. (35)-(36) and his Figure 1), Xiao [2], Johansson's table [5], Arias de Reyna [7], Voros [8], Bombieri-Lagarias [3], Lagarias [4], Maślanka [11] ($\lambda_n$ for about $3000$ values of $n$, a growing trend with small oscillations; nothing on second differences) and the Merlini-Sala-Sala papers [10] (numerics up to $n\le 33$). Merlini, Sala and Sala [10, arXiv:1904.07005] remark that $\varphi(n)$, the second difference of the trend-subtracted part of $\lambda_n$, changes sign at $n=13$ (for $n\le33$); this is a different quantity from $c_n$. Keiper (see §1) bounds $\tau_m$ under RH but states no sign property; Xiao conjectures $c_n>0$ (his Conjecture 3.4). None of these sources states the sign behaviour of $c_n$, so, to our knowledge, both Theorem 1 and the failure at $n=118$ are new. The search was not exhaustive. Theorem 1 uses classical methods (Landau [16], Pringsheim [14], Wiener [15]) and is elementary; we claim no novelty beyond the statement.
+**Prior art.** We searched Keiper [1] (including his eq. (35)-(36) and his Figure 1), Xiao [2], Johansson's table [5], Arias de Reyna [7], Voros [8], Bombieri-Lagarias [3], Lagarias [4], Maślanka [11] ($\lambda_n$ for about $3000$ values of $n$, a growing trend with small oscillations; nothing on second differences) and the Merlini-Sala-Sala papers [10] (numerics up to $n\le 33$). Merlini, Sala and Sala [10, arXiv:1904.07005] remark that $\varphi(n)$, the second difference of the trend-subtracted part of $\lambda_n$, changes sign at $n=13$ (for $n\le33$); this is a different quantity from $c_n$. Keiper (see §1) bounds $\tau_m$ under RH but states no sign property; Xiao conjectures $c_n>0$ (his Conjecture 3.4). None of these sources states the sign behaviour of $c_n$, and none contains Theorem 1. The sign of $c_{118}$ can be computed from Johansson's table [5] (see Independent agreement); [5] computes $\lambda_n$ for $n\le10^5$ with the error-bounded method of that paper, but the table file states no error bound, and Theorem 2 gives an independent certificate. For $n=118$, what this note adds is that certificate: $c_1,\dots,c_{117}>0$ and the enclosure of $c_{118}$. The search was not exhaustive. Theorem 1 and its second proof use classical methods (Landau [16], Pringsheim [14], Wiener [15]) and are elementary; we claim no novelty beyond the statement.
 
-# Appendix A: the error bounds {-}
+# Appendix A: the error bounds {#sec.appendix-a .unnumbered}
 
 This appendix proves the error bounds used in items 1 and 2 of the Method in the proof of Theorem 2.
 
-**A.1 The remainder for $s=1+u$, $|u|=\tfrac12$.** Apply the Euler-Maclaurin formula ([6, 2.10.1]) to $f(x)=x^{-s}$ on $[N,L]$ (DLMF's $m$ equal to $M$). The $B_{2M}$ part of the remainder integrates to the $j=M$ correction term. Letting $L\to\infty$ for $\operatorname{Re}s>1$ gives the expansion of Method item 1 with, $\tilde B_{2M}$ being the periodic Bernoulli function,
+**A.1 The remainder for $s=1+u$, $|u|=\tfrac12$.** Apply the Euler-Maclaurin formula ([6, 2.10.1]) to $f(x)=x^{-s}$ on $[N,L]$ (DLMF's $m$ equal to $M$). The $B_{2M}$ part of the remainder integrates to the $j=M$ correction term. Letting $L\to\infty$ for $\mathrm{Re}s>1$ gives the expansion of Method item 1 with, $\tilde B_{2M}$ being the periodic Bernoulli function,
 $$
 R_{N,M}(s)=-\frac{(s)_{2M}}{(2M)!}\int_N^\infty\tilde B_{2M}(x)\,x^{-s-2M}\,dx
 $$
-(cf. Edwards [12], Ch. 6). The integral converges absolutely and locally uniformly for $\operatorname{Re}s>1-2M$. Both sides are therefore holomorphic there, except for the pole at $s=1$ on both sides, and the identity holds on $\operatorname{Re}s>1-2M$ by analytic continuation, in particular on $|u|=\tfrac12$. The periodic Bernoulli function satisfies $|\tilde B_{2M}(x)|\le|B_{2M}|$: for $x\notin\mathbb Z$ this is [6, 24.9.1], $|B_{2n}|>|B_{2n}(x)|$ for $0<x<1$, applied to $\tilde B_{2M}(x)=B_{2M}(x-\lfloor x\rfloor)$, and at integers $\tilde B_{2M}(x)=B_{2M}$. Hence, for $|u|=\tfrac12$,
+(cf. Edwards [12], Ch. 6). The integral converges absolutely and locally uniformly for $\mathrm{Re}s>1-2M$. Both sides are therefore holomorphic there, except for the pole at $s=1$ on both sides, and the identity holds on $\mathrm{Re}s>1-2M$ by analytic continuation, in particular on $|u|=\tfrac12$. The periodic Bernoulli function satisfies $|\tilde B_{2M}(x)|\le|B_{2M}|$: for $x\notin\mathbb Z$ this is [6, 24.9.1], $|B_{2n}|>|B_{2n}(x)|$ for $0<x<1$, applied to $\tilde B_{2M}(x)=B_{2M}(x-\lfloor x\rfloor)$, and at integers $\tilde B_{2M}(x)=B_{2M}$. Hence, for $|u|=\tfrac12$,
 $$
 |R_{N,M}(1+u)|\le\mathcal R_{N,M}:=\frac{|B_{2M}|}{(2M)!}\,(3/2)_{2M}\,\frac{N^{1/2-2M}}{2M-1/2}.
 $$
-To see the last step, write $\sigma=\operatorname{Re}s$, $s=1+u$ with $|u|=\tfrac12$. Then $\sigma\ge\tfrac12$ and $|s|\le1+|u|=\tfrac32$. For each $\ell\ge0$, $|s+\ell|\le|s|+\ell\le\tfrac32+\ell$, so $|(s)_{2M}|=\prod_{\ell=0}^{2M-1}|s+\ell|\le(3/2)_{2M}$. Also $|x^{-s-2M}|=x^{-\sigma-2M}$, and $\int_N^\infty x^{-\sigma-2M}dx=N^{1-\sigma-2M}/(\sigma+2M-1)$. Since $N\ge1$ and $\sigma\ge\tfrac12$, we have $N^{1-\sigma-2M}\le N^{1/2-2M}$ and $\sigma+2M-1\ge2M-\tfrac12$. Combining these with $|\tilde B_{2M}|\le|B_{2M}|$ gives the stated $\mathcal R_{N,M}$. With $N$ a perfect square, $\mathcal R_{N,M}$ is rational.
+To see the last step, write $\sigma=\mathrm{Re}s$, $s=1+u$ with $|u|=\tfrac12$. Then $\sigma\ge\tfrac12$ and $|s|\le1+|u|=\tfrac32$. For each $\ell\ge0$, $|s+\ell|\le|s|+\ell\le\tfrac32+\ell$, so $|(s)_{2M}|=\prod_{\ell=0}^{2M-1}|s+\ell|\le(3/2)_{2M}$. Also $|x^{-s-2M}|=x^{-\sigma-2M}$, and $\int_N^\infty x^{-\sigma-2M}dx=N^{1-\sigma-2M}/(\sigma+2M-1)$. Since $N\ge1$ and $\sigma\ge\tfrac12$, we have $N^{1-\sigma-2M}\le N^{1/2-2M}$ and $\sigma+2M-1\ge2M-\tfrac12$. Combining these with $|\tilde B_{2M}|\le|B_{2M}|$ gives the stated $\mathcal R_{N,M}$. With $N$ a perfect square, $\mathcal R_{N,M}$ is rational.
 
 **A.2 Coefficients.** By A.1, $R_{N,M}(1+u)$ is holomorphic on $|u|\le\tfrac12$, so $uR_{N,M}(1+u)$ is too, with zero constant term. By Cauchy's coefficient estimate on $|u|=\tfrac12$, for every $j\ge1$,
 $$
@@ -325,15 +339,25 @@ $$
 $$
 with $J=300$, and $\log n=\nu\log2+\log(n/2^\nu)$ with $1\le n/2^\nu<2$.
 
-# Code and data {-}
+# Lean 4 check of the logical structure {#sec.lean .unnumbered}
+
+The folder `lean/` of the repository holds a Lean 4 development (Lean v4.36.0, core library only, no Mathlib) of the logical structure of Theorems 1 and 2. It contains no `sorry`, no `native_decide` and no new `axiom`; it builds with `lake build`, and the independent kernel checker `leanchecker` accepts every module. The theorems depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. What is and is not checked by the kernel is stated below.
+
+*The certificate.* The file `KeiperLi/Certificate.lean` contains an exact rational interval certificate for $c_1,\dots,c_{118}$, recomputed with its own parameters ($N=36$, $M=64$), and the proposition `certOk`, which has three parts: its lower endpoints for $n\le117$ are positive, its upper endpoint for $n=118$ is negative, and its interval for $c_{118}$ lies inside the enclosure $[-2.71044467117,\,-2.71044467115]\cdot10^{-4}$ of Theorem 2. The kernel itself checks only $c_1>0$ (`cert_c1_pos`, by kernel reduction). The full statement `certOk` is checked by running it in Lean, with the interpreter command `#eval` in `KeiperLi/Check.lean`, which evaluates each of the three parts, prints a pass line for each, and fails with a non-zero exit if any part is false; it is not checked by kernel definitional reduction, and the theorems take it as the explicit named hypothesis `hc : certOk`.
+
+*The analytic bound.* The statement that the true values $c_n$ lie in the certified intervals (the Euler-Maclaurin and Cauchy circle bounds of Appendix A) is assumed as the explicit named hypothesis `Encl c`. The interval rules for addition, negation, subtraction, rational rounding, division by an integer and inflation are proved (`KeiperLi/Sound.lean`); the multiplication rule and the analytic bounds are not.
+
+*The theorems.* `theorem2 (hc : certOk) (c) (h : Encl c)` gives $c_n>0$ for $1\le n\le117$ and $c_{118}<0$; `xiao_false` gives that Xiao's conjecture fails once $c_{118}<0$; `theorem1 (h : Inputs Reg c)` gives infinitely many positive and infinitely many negative $c_n$, where the analytic inputs (the Pringsheim and Landau steps of Section 2) are the fields of the named hypothesis `Inputs`, and `Reg` is an abstract predicate on sequences standing for the conclusion of the Pringsheim step (a singularity of the generating function at the radius of convergence, together with the known location of the poles), which the growth step refutes; `main` combines them. The sequence $c$ is modelled as a function from the natural numbers to the rationals, so the Lean theorems hold for every rational sequence satisfying the hypotheses: they are a check of the logic of the proofs, not a statement about the actual, real values $c_n$. No theorem, constant or threshold of this note is changed by the Lean development.
+
+# Code and data {#sec.code .unnumbered}
 
 The code and data are archived at https://github.com/mik-tf/keiper-li-second-differences (DOI: 10.5281/zenodo.24447746).
 
-# Use of AI {-}
+# Use of AI {#sec.ai .unnumbered}
 
-ChatGPT 5.6 and Claude Opus 5.5 and Claude Sonnet 5.5 (OpenAI and Anthropic) were used in September 2026 to December 2026, under the author's direction, for exploratory computation, checks, literature search and drafting.
+ChatGPT 5.6 (OpenAI), Claude Opus 5.5 (Anthropic) and Claude Sonnet 5.5 (Anthropic) were used in September 2026 to December 2026, under the author's direction, for exploratory computation, checks, literature search and drafting.
 
-# References {-}
+# References {#sec.refs .unnumbered}
 
 [1] J. B. Keiper, *Power series expansions of Riemann's $\xi$ function*, Math.\ Comp.\ 58 (1992), no. 198, 765-773. https://doi.org/10.1090/S0025-5718-1992-1122072-5
 
@@ -367,7 +391,9 @@ ChatGPT 5.6 and Claude Opus 5.5 and Claude Sonnet 5.5 (OpenAI and Anthropic) wer
 
 [16] H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I. Classical Theory*, Cambridge University Press, 2007, Theorem 1.7 (Landau: a Dirichlet series with nonnegative coefficients has a singularity at the real point of its abscissa of convergence).
 
-# Version history {-}
+# Version history {#sec.history .unnumbered}
+
+**Version 1.1.0 (12 December 2026).** A Lean 4 check of the logical structure of Theorems 1 and 2 was added in the folder `lean/`, with the section Lean 4 check of the logical structure describing exactly what it checks: the certificate is checked by running it in Lean (`#eval`), not by kernel reduction, with $N=36$, $M=64$, and the analytic bounds are explicit named hypotheses. The prior-art paragraph is corrected: version 1.0.6 called both Theorem 1 and the failure at $n=118$ new. The claim about $n=118$ is withdrawn, since the sign of $c_{118}$ can be computed from Johansson's table [5]; what is new about $n=118$ is the certificate of Theorem 2, and the methods sentence now covers Theorem 1 and its second proof. The paragraph now says plainly what the listed sources contain, with no hedged novelty claim. Notes that the table file states no error bound (prior art and the caption of Figure 2) and that no $z_\rho$ equals $1$ (second proof) were added, and the Arb cross-check now gives the run time of the archived run (39 s) as well as that of the run published with arb\_crosscheck\_c118.out (10 s). The corollary is now introduced as a consequence of Theorem 1 alone. No theorem, proof, constant, threshold or certificate value changes. Editorial changes to the front matter and section headings.
 
 **Version 1.0.6 (3 December 2026).** Two citations in earlier versions were not exact, and this version corrects them. The note cited Xiao [2], formulas (3.10)-(3.11), next to the definition of the Li coefficients $\lambda_n=\sum_\rho[1-(1-1/\rho)^n]$; that definition is Xiao's formula (2.2), while (3.10) is a recurrence and (3.11) the bound of his Corollary 3.3. The note cited Katznelson [15], Ch. I, §7, as "Corollary (7.22)"; the corollary (Wiener) is unnumbered, and (7.22) is the first of its two displayed formulas. No theorem, proof, certificate or number changes. A Code and data section was added.
 

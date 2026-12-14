@@ -1,0 +1,54 @@
+COMPARATOR_HOST a build host
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+COMPARATOR_START 2026-12-12T21:05:48Z
+Resolving dependencies
+Building Challenge
+⚠ [2/18] Built Challenge.KeiperLi.Analytic (1.0s)
+warning: Challenge/KeiperLi/Analytic.lean:50:8: declaration uses `sorry`
+warning: Challenge/KeiperLi/Analytic.lean:56:8: declaration uses `sorry`
+✔ [4/18] Built Challenge.KeiperLi.Compute (1.8s)
+⚠ [6/18] Built Challenge.KeiperLi.Certificate (922ms)
+warning: Challenge/KeiperLi/Certificate.lean:32:8: declaration uses `sorry`
+✔ [8/18] Built Challenge.KeiperLi.Sound (1.8s)
+⚠ [10/18] Built Challenge.KeiperLi.Bridge (1.1s)
+warning: Challenge/KeiperLi/Bridge.lean:50:8: declaration uses `sorry`
+⚠ [12/18] Built Challenge.KeiperLi.Main (855ms)
+warning: Challenge/KeiperLi/Main.lean:7:8: declaration uses `sorry`
+✔ [14/18] Built Challenge.KeiperLi (697ms)
+✔ [16/18] Built Challenge (740ms)
+Build completed successfully (18 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, KeiperLi.cert_c1_pos, KeiperLi.theorem2, KeiperLi.theorem1, KeiperLi.xiao_false, KeiperLi.main, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+✔ [16/18] Built Solution (760ms)
+Build completed successfully (18 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, KeiperLi.cert_c1_pos, KeiperLi.theorem2, KeiperLi.theorem1, KeiperLi.xiao_false, KeiperLi.main, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+	Command being timed: "timeout 3600 nice -n 19 lake comparator --config comparator.json"
+	User time (seconds): 2.84
+	System time (seconds): 0.23
+	Percent of CPU this job got: 2%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:53.86
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 135612
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 12304
+	Voluntary context switches: 4357
+	Involuntary context switches: 320
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+COMPARATOR_RC=0
+COMPARATOR_END 2026-12-12T21:07:42Z

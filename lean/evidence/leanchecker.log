@@ -1,0 +1,30 @@
+LEANCHECKER_START 2026-12-12T21:02:59Z
+LEANCHECKER_COMMAND lake env leanchecker KeiperLi
+  wall 46.52 s, max rss 3501932 kB
+LEANCHECKER_MODULE KeiperLi RC=0
+LEANCHECKER_COMMAND lake env leanchecker KeiperLi.Analytic
+  wall 1.17 s, max rss 449424 kB
+LEANCHECKER_MODULE KeiperLi.Analytic RC=0
+LEANCHECKER_COMMAND lake env leanchecker KeiperLi.Axioms
+  wall 1.08 s, max rss 447768 kB
+LEANCHECKER_MODULE KeiperLi.Axioms RC=0
+LEANCHECKER_COMMAND lake env leanchecker KeiperLi.Bridge
+  wall 1.64 s, max rss 449616 kB
+LEANCHECKER_MODULE KeiperLi.Bridge RC=0
+LEANCHECKER_COMMAND lake env leanchecker KeiperLi.Certificate
+  wall 40.29 s, max rss 2781500 kB
+LEANCHECKER_MODULE KeiperLi.Certificate RC=0
+LEANCHECKER_COMMAND lake env leanchecker KeiperLi.Check
+  wall 1.45 s, max rss 447500 kB
+LEANCHECKER_MODULE KeiperLi.Check RC=0
+LEANCHECKER_COMMAND lake env leanchecker KeiperLi.Compute
+  wall 1.58 s, max rss 449256 kB
+LEANCHECKER_MODULE KeiperLi.Compute RC=0
+LEANCHECKER_COMMAND lake env leanchecker KeiperLi.Main
+  wall 1.59 s, max rss 450084 kB
+LEANCHECKER_MODULE KeiperLi.Main RC=0
+LEANCHECKER_COMMAND lake env leanchecker KeiperLi.Sound
+  wall 1.97 s, max rss 451544 kB
+LEANCHECKER_MODULE KeiperLi.Sound RC=0
+LEANCHECKER_RC=0
+LEANCHECKER_END 2026-12-12T21:04:36Z

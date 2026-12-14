@@ -1,0 +1,44 @@
+BUILD_HOST a build host
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+BUILD_COMMAND lake build KeiperLi KeiperLi.Axioms KeiperLi.Check
+BUILD_START 2026-12-12T21:02:58Z
+info: KeiperLi: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+ℹ [17/20] Replayed KeiperLi.Axioms
+info: KeiperLi/Axioms.lean:2:0: 'KeiperLi.cert_c1_pos' depends on axioms: [propext]
+info: KeiperLi/Axioms.lean:3:0: 'KeiperLi.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KeiperLi/Axioms.lean:4:0: 'KeiperLi.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KeiperLi/Axioms.lean:5:0: 'KeiperLi.xiao_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KeiperLi/Axioms.lean:6:0: 'KeiperLi.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19/20] Replayed KeiperLi.Check
+info: KeiperLi/Check.lean:12:0: certOk part 1 (c_1..c_117 lower endpoints > 0): PASS
+certOk part 2 (c_118 upper endpoint < 0): PASS
+certOk part 3 (c_118 in [-0.000271044467117, -0.000271044467115]): PASS
+certOk (all three parts, decide certOk): PASS
+certOk: all 3 parts pass
+Build completed successfully (20 jobs).
+	Command being timed: "nice -n 19 lake build KeiperLi KeiperLi.Axioms KeiperLi.Check"
+	User time (seconds): 0.11
+	System time (seconds): 0.04
+	Percent of CPU this job got: 62%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.25
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 112652
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3402
+	Voluntary context switches: 56
+	Involuntary context switches: 13
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+BUILD_RC=0
+BUILD_END 2026-12-12T21:02:58Z
