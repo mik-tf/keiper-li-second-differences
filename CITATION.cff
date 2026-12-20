@@ -7,10 +7,10 @@ authors:
     given-names: Michaël
     orcid: "https://orcid.org/0009-0003-0017-7658"
     affiliation: "Independent researcher"
-version: "1.1.0"
+version: "1.2"
 doi: "10.5281/zenodo.24447746"
-date-released: "2026-12-14"
-abstract: "Let λ_n be the Keiper-Li coefficients and c_n = λ_{n+1} − 2λ_n + λ_{n−1} their second differences, a sequence studied by Keiper in 1992, who showed that the Riemann hypothesis implies |c_n| ≤ 2λ_1. We study the sign of c_n. We prove, without assuming the Riemann hypothesis, that c_n is positive for infinitely many n and negative for infinitely many n. We also give a computer-assisted certificate, in exact interval arithmetic, that c_1, ..., c_117 > 0 and c_118 < 0, which locates the first negative value; the value of c_118 agrees with an independent public table. In particular, a conjecture of Xiao that c_n > 0 for all n ≥ 2 first fails at n = 118 (Xiao's n = 119). Version 1.1.0 corrects one statement of version 1.0.6; see the Version history."
+date-released: "2026-12-20"
+abstract: "Let lambda_n be the Keiper-Li coefficients and c_n = lambda_{n+1} - 2*lambda_n + lambda_{n-1} their second differences, a sequence studied by Keiper in 1992, who showed that the Riemann hypothesis implies |c_n| <= 2*lambda_1. We prove unconditionally via the classical Landau-Pringsheim oscillation argument that c_n is positive infinitely often and negative infinitely often (Theorem 1), and we give an exact interval-arithmetic certificate (cross-checked with Arb) that c_1, ..., c_117 > 0 > c_118 (Theorem 2), certifying the first sign change (already readable from Johansson's public table) and showing that Conjecture 3.4 of Xiao (arXiv:2006.13103) first fails at n = 118 (Xiao's n = 119). A companion Lean 4 development checks the logical structure over rational sequences with analytic bounds as named hypotheses and the certificate evaluated via #eval."
 license: CC-BY-4.0
 repository-code: "https://github.com/mik-tf/keiper-li-second-differences"
 keywords:

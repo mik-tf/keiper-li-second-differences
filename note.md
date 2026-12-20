@@ -1,7 +1,7 @@
 ---
 title: "Sign changes of Keiper-Li second differences"
 author: "Michaël Perreault"
-date: "2026-12-14"
+date: "2026-12-20"
 description: "We study the sign of the second differences of the Li coefficients, a sequence tied to the Riemann hypothesis. We prove, without assuming the Riemann hypothesis, that it is positive infinitely often and negative infinitely often, and we show by computer that its first negative value comes at the 118th term."
 format: "article"
 toc: false
@@ -12,13 +12,16 @@ date_footer: "YYYY-MM-DD"
 header_title: "Sign changes of Keiper-Li second differences"
 header-includes:
   - \usetikzlibrary{arrows.meta}
+  - \floatplacement{figure}{H}
 ---
 
-**Abstract.** Let $\lambda_n$ be the Keiper-Li coefficients and $c_n=\lambda_{n+1}-2\lambda_n+\lambda_{n-1}$ their second differences, a sequence studied by Keiper in 1992, who showed that the Riemann hypothesis implies $|c_n|\le 2\lambda_1$. We study the sign of $c_n$. We prove, without assuming the Riemann hypothesis, that $c_n$ is positive for infinitely many $n$ and negative for infinitely many $n$. We also give a computer-assisted certificate, in exact interval arithmetic, that $c_1,\dots,c_{117}>0$ and $c_{118}<0$, which locates the first negative value; the value of $c_{118}$ agrees with an independent public table. In particular, a conjecture of Xiao that $c_n>0$ for all $n\ge 2$ first fails at $n=118$ (Xiao's $n=119$). Version 1.1.0 corrects one statement of version 1.0.6; see the Version history.
+Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
+
+**Abstract.** Let $\lambda_n$ be the Keiper-Li coefficients and $c_n=\lambda_{n+1}-2\lambda_n+\lambda_{n-1}$ their second differences, a sequence studied by Keiper in 1992, who showed that the Riemann hypothesis implies $|c_n|\le 2\lambda_1$. We prove, without assuming the Riemann hypothesis, that $c_n$ is positive for infinitely many $n$ and negative for infinitely many $n$, by an application of the classical Landau-Pringsheim oscillation argument (Theorem 1). We also give a computer-assisted certificate in exact interval arithmetic, independently cross-checked with Arb, that $c_1,\dots,c_{117}>0$ and $c_{118}<0$ (Theorem 2), certifying the first sign change (a sign already readable from Johansson's public table) and showing that Conjecture 3.4 of Xiao's preprint (arXiv:2006.13103) first fails at $n=118$ (Xiao's $n=119$). A companion Lean 4 development checks the logical structure of Theorems 1 and 2 over rational sequences with the analytic bounds entered as named hypotheses and the interval certificate evaluated via `#eval`, while the analytic error bounds and interval certificate rest on Appendix A and the Python and Arb scripts.
 
 **Keywords.** Keiper-Li coefficients; Li criterion; Riemann hypothesis; second differences; sign changes; interval arithmetic; computer-assisted proof.
 
-*Version 1.1.0, 2026-12-14. DOI: https://doi.org/10.5281/zenodo.24447746 (concept DOI).*
+*Version 1.2, 2026-12-20. DOI: https://doi.org/10.5281/zenodo.24447746 (concept DOI).*
 
 ```{=latex}
 \begingroup\small
@@ -171,7 +174,7 @@ label: PROVED
 The conjecture asserts $c_n>0$ for all $n\ge2$, while Theorem 1 gives infinitely many $n$ with $c_n<0$. `\end{proof}`{=latex}
 
 
-The argument is the Landau oscillation template [16, Theorem 1.7] (positive coefficients force a singularity on the positive real axis, by Pringsheim's theorem [14, §7.21]) and uses only that $\xi$ is entire and positive on $[1,\infty)$, that its zeros are symmetric under $\rho\mapsto1-\bar\rho$, that it has at least one zero, and that $\frac{\xi'}{\xi}(s)=O(\log s)$ for real $s\to+\infty$. Theorem 1 says nothing about where the first negative $c_n$ occurs; this is the object of the next section.
+The argument is the Landau oscillation template [16, Theorem 1.7] (positive coefficients force a singularity on the positive real axis, by Pringsheim's theorem [14, §7.21]) and uses only that $\xi$ is entire and positive on $[1,\infty)$, that its zeros are symmetric under $\rho\mapsto1-\bar\rho$, that it has at least one zero, and that $\frac{\xi'}{\xi}(s)=O(\log s)$ for real $s\to+\infty$. Theorem 1 establishes oscillation without locating the first negative index.
 
 # Theorem 2: the first failure is at $n=118$ {#sec.thm-two}
 
@@ -289,7 +292,7 @@ The coefficient $d_1$ does not occur, so no enclosure of $\pi$ or of Euler's con
 
 **Numerical remark: sign changes up to 3000.** The following is floating point from the table, not certified. For $n<3000$ there are $66$ sign changes of $c_n$. The first runs of constant sign begin at $n=118$ (negative), $145$ (positive), $200$ (negative), $241$ (positive) and $293$ (negative); that is, $c_n<0$ for $118\le n\le144$, $c_n>0$ for $145\le n\le199$, and $c_n<0$ for $200\le n\le240$. Over this range $\max c_n=0.046154317$ (attained at $n=1$) and $\min c_n=-0.01708301$.
 
-# Remarks {#sec.remarks}
+# Concluding remarks {#sec.concluding}
 
 **Zero formula and the RH bound.** Li's formula $\lambda_n=\sum_\rho\bigl[1-(1-1/\rho)^n\bigr]$ gives
 
@@ -305,7 +308,7 @@ Conversely, bounded $|c_n|$ implies RH [1]. Theorem 1 holds on both sides of thi
 
 **Why asymptotics do not suffice.** Under RH, $\lambda_n=\tfrac n2(\log n-1+\gamma_E-\log2\pi)+\text{error}$, with an error that is small on average: Arias de Reyna [7] shows that RH is equivalent to $\lambda^K_n=\tfrac12(\log n+\gamma_E-\log2\pi-1)+y_n$ with $(y_n)\in\ell^2$, and Voros [8] describes the oscillating remainder. The smooth part has second difference about $1/(2n)>0$, but such an error term carries no information on second differences, so Theorem 1 does not follow from these statements.
 
-**Prior art.** We searched Keiper [1] (including his eq. (35)-(36) and his Figure 1), Xiao [2], Johansson's table [5], Arias de Reyna [7], Voros [8], Bombieri-Lagarias [3], Lagarias [4], Maślanka [11] ($\lambda_n$ for about $3000$ values of $n$, a growing trend with small oscillations; nothing on second differences) and the Merlini-Sala-Sala papers [10] (numerics up to $n\le 33$). Merlini, Sala and Sala [10, arXiv:1904.07005] remark that $\varphi(n)$, the second difference of the trend-subtracted part of $\lambda_n$, changes sign at $n=13$ (for $n\le33$); this is a different quantity from $c_n$. Keiper (see §1) bounds $\tau_m$ under RH but states no sign property; Xiao conjectures $c_n>0$ (his Conjecture 3.4). None of these sources states the sign behaviour of $c_n$, and none contains Theorem 1. The sign of $c_{118}$ can be computed from Johansson's table [5] (see Independent agreement); [5] computes $\lambda_n$ for $n\le10^5$ with the error-bounded method of that paper, but the table file states no error bound, and Theorem 2 gives an independent certificate. For $n=118$, what this note adds is that certificate: $c_1,\dots,c_{117}>0$ and the enclosure of $c_{118}$. The search was not exhaustive. Theorem 1 and its second proof use classical methods (Landau [16], Pringsheim [14], Wiener [15]) and are elementary; we claim no novelty beyond the statement.
+**Prior art.** Among the references on Keiper-Li coefficients consulted here, Keiper [1] (including eqs. (35)-(36) and Figure 1) bounds $\tau_m$ under RH without stating a sign property, while Bombieri and Lagarias [3], Lagarias [4], Arias de Reyna [7], Voros [8], and Maślanka [11] treat Li's criterion, asymptotics, and numerical tables of $\lambda_n$ rather than the sign of $c_n$. Xiao's preprint [2] poses Conjecture 3.4 ($c_n>0$ for $n\ge2$). Merlini, Sala, and Sala [10, 17, 18, 19] compute numerical values up to $n\le 33$, and in [10] note a sign change at $n=13$ for $\varphi(n)$, the second difference of the trend-subtracted part of $\lambda_n$, which differs from $c_n$. The sign of $c_{118}$ is already readable from Johansson's public table [5] (see Independent agreement), whose companion paper uses error-bounded methods though the table file itself states no error bound; Theorem 2 supplies an independent exact interval-arithmetic certificate for $c_1,\dots,c_{117}>0$ and the enclosure of $c_{118}$. Theorem 1 and its second proof apply classical methods (Landau [16], Pringsheim [14], Wiener [15]).
 
 # Appendix A: the error bounds {#sec.appendix-a .unnumbered}
 
@@ -375,9 +378,9 @@ ChatGPT 5.6 (OpenAI), Claude Opus 5.5 (Anthropic) and Claude Sonnet 5.5 (Anthrop
 
 [8] A. Voros, *From asymptotic to closed forms for the Keiper/Li approach to the Riemann Hypothesis*, arXiv:2204.01036 (2022). https://arxiv.org/abs/2204.01036
 
-[9] X.-J. Li, *The Positivity of a Sequence of Numbers and the Riemann Hypothesis*, J. Number Theory 65 (1997), no. 2, 325-333. https://doi.org/10.1006/jnth.1997.2137
+[9] Xian-Jin Li, *The Positivity of a Sequence of Numbers and the Riemann Hypothesis*, J. Number Theory 65 (1997), no. 2, 325-333. https://doi.org/10.1006/jnth.1997.2137
 
-[10] D. Merlini, M. Sala and N. Sala, *A numerical comment on the 'tiny' oscillations and a heuristic 'conjecture'*, arXiv:1903.06233 (2019); *Quasi Fibonacci approximation to the low tiny fluctuations of the Li-Keiper coefficients: a numerical computation*, arXiv:1904.07005 (2019); *Analysis of a Complex approximation to the Li-Keiper coefficients around the K Function*, arXiv:1907.01903 (2019); *Infinite set of non linear Equations for the Li-Keiper Coefficients: a possible new upper and lower bound*, arXiv:2012.07980 (2020).
+[10] D. Merlini, M. Sala and N. Sala, *Quasi Fibonacci approximation to the low tiny fluctuations of the Li-Keiper coefficients: a numerical computation*, arXiv:1904.07005 (2019).
 
 [11] K. Maślanka, *Effective method of computing Li's coefficients and their properties*, arXiv:math/0402168 (2004). https://arxiv.org/abs/math/0402168
 
@@ -391,7 +394,15 @@ ChatGPT 5.6 (OpenAI), Claude Opus 5.5 (Anthropic) and Claude Sonnet 5.5 (Anthrop
 
 [16] H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I. Classical Theory*, Cambridge University Press, 2007, Theorem 1.7 (Landau: a Dirichlet series with nonnegative coefficients has a singularity at the real point of its abscissa of convergence).
 
+[17] D. Merlini, M. Sala and N. Sala, *A numerical comment on the 'tiny' oscillations and a heuristic 'conjecture'*, arXiv:1903.06233 (2019).
+
+[18] D. Merlini, M. Sala and N. Sala, *Analysis of a Complex approximation to the Li-Keiper coefficients around the K Function*, arXiv:1907.01903 (2019).
+
+[19] D. Merlini, M. Sala and N. Sala, *Infinite set of non linear Equations for the Li-Keiper Coefficients: a possible new upper and lower bound*, arXiv:2012.07980 (2020).
+
 # Version history {#sec.history .unnumbered}
+
+**Version 1.2 (20 December 2026).** Added the canonical Page-1 author ORCID line, refined the abstract and prior-art wording (including a concise statement of the Lean 4 trust boundary), split the Merlini-Sala-Sala entries into [10, 17, 18, 19] and standardized the author name in [9] for bibliographic verification, standardized the Concluding remarks heading, pinned figures in place, and rebuilt the PDF. No theorem, proof, constant, or certificate value changes.
 
 **Version 1.1.0 (12 December 2026).** A Lean 4 check of the logical structure of Theorems 1 and 2 was added in the folder `lean/`, with the section Lean 4 check of the logical structure describing exactly what it checks: the certificate is checked by running it in Lean (`#eval`), not by kernel reduction, with $N=36$, $M=64$, and the analytic bounds are explicit named hypotheses. The prior-art paragraph is corrected: version 1.0.6 called both Theorem 1 and the failure at $n=118$ new. The claim about $n=118$ is withdrawn, since the sign of $c_{118}$ can be computed from Johansson's table [5]; what is new about $n=118$ is the certificate of Theorem 2, and the methods sentence now covers Theorem 1 and its second proof. The paragraph now says plainly what the listed sources contain, with no hedged novelty claim. Notes that the table file states no error bound (prior art and the caption of Figure 2) and that no $z_\rho$ equals $1$ (second proof) were added, and the Arb cross-check now gives the run time of the archived run (39 s) as well as that of the run published with arb\_crosscheck\_c118.out (10 s). The corollary is now introduced as a consequence of Theorem 1 alone. No theorem, proof, constant, threshold or certificate value changes. Editorial changes to the front matter and section headings.
 

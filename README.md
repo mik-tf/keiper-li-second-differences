@@ -1,14 +1,14 @@
 # Sign changes of Keiper-Li second differences
 
-Author: Michaël Perreault
+Author: Michaël Perreault (Independent researcher, ORCID https://orcid.org/0009-0003-0017-7658)
 
-Version 1.1.0, 2026-12-14.
+Version 1.2, 2026-12-20.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24447746.svg)](https://doi.org/10.5281/zenodo.24447746)
 
 DOI: [10.5281/zenodo.24447746](https://doi.org/10.5281/zenodo.24447746) (all versions; v1.0 is [10.5281/zenodo.24447747](https://doi.org/10.5281/zenodo.24447747))
 
-Let lambda_n be the Keiper-Li coefficients and c_n = lambda_(n+1) - 2 lambda_n + lambda_(n-1) their second differences, a sequence studied by Keiper in 1992, who showed that the Riemann hypothesis implies |c_n| <= 2 lambda_1. We study the sign of c_n. We prove, without assuming the Riemann hypothesis, that c_n is positive for infinitely many n and negative for infinitely many n. We also give a computer-assisted certificate, in exact interval arithmetic, that c_1, ..., c_117 > 0 and c_118 < 0, which locates the first negative value; the value of c_118 agrees with an independent public table. In particular, a conjecture of Xiao that c_n > 0 for all n >= 2 first fails at n = 118 (Xiao's n = 119).
+Let lambda_n be the Keiper-Li coefficients and c_n = lambda_(n+1) - 2 lambda_n + lambda_(n-1) their second differences, a sequence studied by Keiper in 1992, who showed that the Riemann hypothesis implies |c_n| <= 2 lambda_1. We prove unconditionally via the classical Landau-Pringsheim oscillation argument that c_n is positive for infinitely many n and negative for infinitely many n (Theorem 1). We also give a computer-assisted certificate in exact interval arithmetic, independently cross-checked with Arb, that c_1, ..., c_117 > 0 and c_118 < 0 (Theorem 2), certifying the first sign change (already readable from Johansson's public table) and showing that Conjecture 3.4 of Xiao's preprint (arXiv:2006.13103) first fails at n = 118 (Xiao's n = 119).
 
 Paper: [sign-changes-of-keiper-li-second-differences.pdf](sign-changes-of-keiper-li-second-differences.pdf) (source: [note.md](note.md)). Appendix A of the note derives the error bounds.
 
@@ -71,4 +71,4 @@ What is assumed, honestly: the interval certificate `certOk` is checked by runni
 
 ## Cite as
 
-Perreault, M. Sign changes of Keiper-Li second differences, version 1.1.0. https://doi.org/10.5281/zenodo.24447746. See [CITATION.cff](CITATION.cff).
+Perreault, M. Sign changes of Keiper-Li second differences, version 1.2. https://doi.org/10.5281/zenodo.24447746. See [CITATION.cff](CITATION.cff).
